@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "locl": { "url": "https://locl.no/api/mcp" }
+  }
+}
