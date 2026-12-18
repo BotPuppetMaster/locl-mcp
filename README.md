@@ -79,7 +79,7 @@ All tools are read-only (`readOnlyHint: true`) and return both text and `structu
 
 | Tool | What it answers | Arguments |
 |---|---|---|
-| `whats_on` | Events in a city: concerts, theatre, exhibitions, film, talks, family, workshops, nightlife. Each has time, venue, address, price when known, a link to the organiser and a Locl page | `city` (required), `when`: `now`, `today` (default), `tonight` (from 16:00), `tomorrow`, `weekend` (Friday 17:00 to Sunday night), `week`; `category`, `free_only`, `limit` (1–50, default 15) |
+| `whats_on` | Events in a city: concerts, theatre, exhibitions, film, talks, family, workshops, nightlife. Each has time, venue, address, price when known, and a link to the event page on Locl, which links on to the organiser and tickets | `city` (required), `when`: `now`, `today` (default), `tonight` (from 16:00), `tomorrow`, `weekend` (Friday 17:00 to Sunday night), `week`; `category`, `free_only`, `limit` (1–50, default 15) |
 | `open_now` | Cafés, restaurants, bars, museums, shops and parks that are open right now by their published OpenStreetMap hours. Places with unknown hours are never shown as open | `city` (required), `lat` + `lng` to sort by distance, `category`, `limit` |
 | `search_venues` | Venues that may be for hire (event venues, conference centres, community halls, concert halls, theatres), with a Locl page that has a free request form | `city` (required), `type`, `query`, `guests`, `limit` |
 | `list_cities` | Cities Locl covers, with their ids | none |
@@ -103,7 +103,7 @@ The script uses only `curl`. It runs `initialize`, `tools/list` and one `whats_o
 
 ## Data and limits
 
-- **Events** come only from organisers and venues that allow onward sharing. Every event links to its source, and the organiser has the final word on time, price and tickets. Texts and images belong to the organisers. If you want to reuse events in your own service, write to hei@locl.no.
+- **Events** come only from organisers and venues that allow onward sharing. Every event links to its page on Locl, which links on to the organiser's own page and tickets, and the organiser has the final word on time, price and tickets. Texts and images belong to the organisers. If you want to reuse events in your own service, write to hei@locl.no.
 - **Places and venues** are from OpenStreetMap, © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/).
 - **Freshness:** events are collected every night, four weeks ahead.
 - **Rate limits:** 120 requests per minute and 5,000 per day per IP address. Every response has `RateLimit-*` headers, and you get HTTP 429 with `Retry-After` above the limit.
